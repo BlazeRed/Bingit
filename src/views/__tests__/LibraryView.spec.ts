@@ -62,8 +62,8 @@ const titles = (wrapper: Awaited<ReturnType<typeof mountAt>>) =>
   wrapper.findAll('.entry__title').map((title) => title.text())
 
 describe('LibraryView', () => {
-  it('shows TV shows in progress by default and filters them', async () => {
-    const wrapper = await mountAt('/library')
+  it('shows TV shows in progress and filters them', async () => {
+    const wrapper = await mountAt('/library/tv')
     expect(titles(wrapper)).toEqual(['Northbound', 'Low Tide'])
 
     await wrapper.get('input[type="search"]').setValue('tide')

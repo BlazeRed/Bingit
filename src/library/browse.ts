@@ -12,7 +12,7 @@ export const BUCKETS = {
 
 export type Bucket = keyof typeof BUCKETS
 
-export const TYPES: Record<MediaType, string> = { movies: 'Movies', tv: 'TV', anime: 'Anime' }
+export const TYPES: Record<MediaType, string> = { tv: 'TV', anime: 'Anime', movies: 'Movies' }
 
 /** Movies have no Watching or Paused state on Simkl. */
 export function bucketsFor(type: MediaType): { primary: Bucket[]; archive: Bucket[] } {
@@ -23,7 +23,7 @@ export function bucketsFor(type: MediaType): { primary: Bucket[]; archive: Bucke
 
 /** Turns raw route params into a valid type and bucket. */
 export function parseSelection(type: unknown, bucket: unknown) {
-  const safeType: MediaType = type === 'movies' || type === 'anime' ? type : 'tv'
+  const safeType: MediaType = type === 'movies' || type === 'tv' ? type : 'anime'
   const { primary } = bucketsFor(safeType)
   const fallback: Bucket = safeType === 'movies' ? 'watchlist' : 'watching'
   const safeBucket = primary.find((b) => b === bucket) ?? fallback

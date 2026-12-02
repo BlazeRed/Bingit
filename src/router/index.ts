@@ -3,7 +3,12 @@ import HomeView from '../views/HomeView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  scrollBehavior: (_to, _from, saved) => saved ?? { top: 0 },
+  scrollBehavior: (to, _from, saved) => {
+    if (!saved) return { top: 0 }
+    // Search is kept alive: wait one frame so its page is back in place before scrolling.
+    if (to.name !== 'search') return saved
+    return new Promise((resolve) => requestAnimationFrame(() => resolve(saved)))
+  },
   routes: [
     { path: '/', name: 'home', component: HomeView, meta: { title: 'Up next' } },
     {

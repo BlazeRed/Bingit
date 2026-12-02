@@ -30,7 +30,7 @@ const BROWSE = {
 
 type List = keyof typeof TRENDING | keyof typeof BROWSE
 
-const type = ref<MediaType>('tv')
+const type = ref<MediaType>('anime')
 const list = ref<List>('week')
 const genre = ref('')
 const shown = ref(PAGE)
